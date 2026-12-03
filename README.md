@@ -1,6 +1,7 @@
 # API de Gestão de Usuários
 
 API HTTP desenvolvida com ASP.NET Core Minimal APIs e .NET 10 para o desafio final de Programação Web II.
+Para a realização da atividade foi utilizada Inteligência Artificial, a fim de reforçar a aprendizagem dos conceitos desenvolvidos nas aulas e aqui aplicados através da escrita do código. 
 
 ## Pré-requisitos
 
