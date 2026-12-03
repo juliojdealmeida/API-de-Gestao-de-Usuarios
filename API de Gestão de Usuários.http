@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:5166
+@idUsuario = 00000000-0000-0000-0000-000000000000
+
+### 1. Cadastro de usuário válido (201)
+POST {{baseUrl}}/api/v1/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "email": "maria.silva@example.com",
+  "senha": "SenhaSegura123",
+  "cargo": "Analista"
+}
+
+### 2. Consulta pelo ID criado (substitua @idUsuario pelo GUID retornado acima)
+GET {{baseUrl}}/api/v1/usuarios/{{idUsuario}}
+Accept: application/json
+
+### 3. Listagem de usuários (200)
+GET {{baseUrl}}/api/v1/usuarios
+Accept: application/json
+
+### 4. Atualização de usuário (200)
+PUT {{baseUrl}}/api/v1/usuarios/{{idUsuario}}
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva Atualizada",
+  "email": "maria.atualizada@example.com",
+  "cargo": "Coordenadora"
+}
+
+### 5. Desativação de usuário (200)
+PATCH {{baseUrl}}/api/v1/usuarios/{{idUsuario}}/desativacao
+Accept: application/json
+
+### 6. Consulta posterior à desativação: ativo deve ser false (200)
+GET {{baseUrl}}/api/v1/usuarios/{{idUsuario}}
+Accept: application/json
+
+### 7. Consulta de ID inexistente (404)
+GET {{baseUrl}}/api/v1/usuarios/11111111-1111-1111-1111-111111111111
+Accept: application/json
+
+### 8. Cadastro com e-mail duplicado (409)
+POST {{baseUrl}}/api/v1/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Outro Usuário",
+  "email": "maria.atualizada@example.com",
+  "senha": "OutraSenha123"
+}
+
+### 9. Cadastro com dados inválidos (400)
+POST {{baseUrl}}/api/v1/usuarios
+Content-Type: application/json
+
+{
+  "nome": "",
+  "email": "email-invalido",
+  "senha": "123"
+}
